@@ -8,11 +8,11 @@ import { Menu, Phone, Heart, X, Moon, Sun } from "lucide-react"
 import { useTheme } from "next-themes"
 
 const navItems = [
-  { name: "Home", href: "#home" },
-  { name: "Learn", href: "#guides" },
-  { name: "Videos", href: "#videos" },
-  { name: "Stay Safe", href: "#scams" },
-  { name: "Get Help", href: "#family" },
+  { name: "Home", href: "/" },
+  { name: "Learn", href: "/learn" },
+  { name: "Videos", href: "/videos" },
+  { name: "Stay Safe", href: "/stay-safe" },
+  { name: "Get Help", href: "/get-help" },
 ]
 
 export function Header() {

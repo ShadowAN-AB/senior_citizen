@@ -2,11 +2,11 @@ import Link from "next/link"
 import { Heart, Phone, Mail, MapPin } from "lucide-react"
 
 const quickLinks = [
-  { name: "Home", href: "#home" },
-  { name: "Learn Guides", href: "#guides" },
-  { name: "Video Tutorials", href: "#videos" },
-  { name: "Stay Safe", href: "#scams" },
-  { name: "Family Help", href: "#family" },
+  { name: "Home", href: "/" },
+  { name: "Learn Guides", href: "/learn" },
+  { name: "Video Tutorials", href: "/videos" },
+  { name: "Stay Safe", href: "/stay-safe" },
+  { name: "Family Help", href: "/get-help" },
 ]
 
 const helpLinks = [

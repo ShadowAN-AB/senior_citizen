@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>DigiSaathi – Design Document</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', Arial, sans-serif; background: #fff; color: #1a1a2e; font-size: 13px; }
+    .page { width: 210mm; min-height: 297mm; margin: 0 auto; padding: 18mm 18mm 14mm 18mm; }
+    h1 { font-size: 22px; font-weight: 800; text-align: center; color: #4f46e5; margin-bottom: 4px; letter-spacing: 0.5px; }
+    h2 { font-size: 15px; font-weight: 700; color: #4f46e5; margin: 22px 0 8px 0; border-bottom: 2px solid #e0e7ff; padding-bottom: 4px; }
+    .subtitle { text-align: center; color: #6b7280; font-size: 12px; margin-bottom: 6px; }
+    .desc-box { background: #f0f4ff; border-left: 4px solid #4f46e5; border-radius: 6px; padding: 12px 16px; margin-bottom: 8px; font-size: 12.5px; line-height: 1.65; color: #1e293b; }
+    svg { display: block; margin: 0 auto; }
+    .diagram-wrap { margin: 10px 0 18px 0; }
+    .footer { text-align: center; color: #9ca3af; font-size: 10px; margin-top: 20px; border-top: 1px solid #e5e7eb; padding-top: 8px; }
+    @media print {
+      .page { margin: 0; padding: 14mm 14mm 10mm 14mm; }
+      @page { size: A4; margin: 0; }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <h1>DigiSaathi – Design Document</h1>
+  <p class="subtitle">Digital Literacy Platform for Senior Citizens &nbsp;|&nbsp; Architecture &amp; Diagrams</p>
+
+  <!-- Description -->
+  <div class="desc-box">
+    DigiSaathi is a Next.js 14 web application designed to bridge the digital divide for senior citizens in India. The platform provides step-by-step guides for UPI payments, WhatsApp usage, and online government forms; a curated video library; a scam-awareness module with red-flag checklists; a family-connect section; and a dedicated WhatsApp Basics tutorial page. An AI-powered chatbot (Google Gemini 1.5 Flash) answers user queries in plain language, while a browser-based Voice Assistant lets users navigate hands-free using speech commands. The backend is built on Next.js API Routes with a MongoDB Atlas database and is deployed on Vercel. The user interface is built with Tailwind CSS and ShadCN/UI components, supporting both light and dark themes to maximise accessibility for elderly users.
+  </div>
+
+  <!-- ═══════════════════════════════════════════════
+       1. OVERALL ARCHITECTURE DIAGRAM
+  ════════════════════════════════════════════════ -->
+  <h2>1. Overall Architecture Diagram</h2>
+  <div class="diagram-wrap">
+    <svg width="620" height="300" viewBox="0 0 620 300" xmlns="http://www.w3.org/2000/svg">
+      <!-- background -->
+      <rect width="620" height="300" rx="10" fill="#f8fafc"/>
+
+      <!-- CLIENT BROWSER -->
+      <rect x="20" y="30" width="160" height="240" rx="8" fill="#e0e7ff" stroke="#4f46e5" stroke-width="1.5"/>
+      <text x="100" y="52" text-anchor="middle" font-size="11" font-weight="700" fill="#4f46e5">CLIENT (Browser)</text>
+      <rect x="35" y="62" width="130" height="28" rx="5" fill="#fff" stroke="#a5b4fc" stroke-width="1"/>
+      <text x="100" y="80" text-anchor="middle" font-size="10" fill="#1e293b">Next.js Pages / Components</text>
+      <rect x="35" y="98" width="130" height="28" rx="5" fill="#fff" stroke="#a5b4fc" stroke-width="1"/>
+      <text x="100" y="116" text-anchor="middle" font-size="10" fill="#1e293b">ShadCN/UI + Tailwind CSS</text>
+      <rect x="35" y="134" width="130" height="28" rx="5" fill="#fff" stroke="#a5b4fc" stroke-width="1"/>
+      <text x="100" y="152" text-anchor="middle" font-size="10" fill="#1e293b">Gemini Chatbot (client)</text>
+      <rect x="35" y="170" width="130" height="28" rx="5" fill="#fff" stroke="#a5b4fc" stroke-width="1"/>
+      <text x="100" y="188" text-anchor="middle" font-size="10" fill="#1e293b">Voice Assistant (Web API)</text>
+      <rect x="35" y="206" width="130" height="28" rx="5" fill="#fff" stroke="#a5b4fc" stroke-width="1"/>
+      <text x="100" y="224" text-anchor="middle" font-size="10" fill="#1e293b">Theme Provider</text>
+
+      <!-- arrow client → server -->
+      <line x1="180" y1="150" x2="225" y2="150" stroke="#4f46e5" stroke-width="1.5" marker-end="url(#arr)"/>
+      <text x="202" y="144" text-anchor="middle" font-size="9" fill="#6b7280">HTTPS</text>
+
+      <!-- VERCEL / NEXT.JS SERVER -->
+      <rect x="225" y="30" width="170" height="240" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+      <text x="310" y="52" text-anchor="middle" font-size="11" font-weight="700" fill="#7c3aed">VERCEL (Next.js Server)</text>
+      <rect x="238" y="62" width="144" height="28" rx="5" fill="#fff" stroke="#c4b5fd" stroke-width="1"/>
+      <text x="310" y="80" text-anchor="middle" font-size="10" fill="#1e293b">App Router (SSR / SSG)</text>
+      <rect x="238" y="98" width="144" height="28" rx="5" fill="#fff" stroke="#c4b5fd" stroke-width="1"/>
+      <text x="310" y="116" text-anchor="middle" font-size="10" fill="#1e293b">API Route: /api/health</text>
+      <rect x="238" y="134" width="144" height="28" rx="5" fill="#fff" stroke="#c4b5fd" stroke-width="1"/>
+      <text x="310" y="152" text-anchor="middle" font-size="10" fill="#1e293b">MongoDB Connector (lib)</text>
+      <rect x="238" y="170" width="144" height="28" rx="5" fill="#fff" stroke="#c4b5fd" stroke-width="1"/>
+      <text x="310" y="188" text-anchor="middle" font-size="10" fill="#1e293b">Vercel Analytics</text>
+      <rect x="238" y="206" width="144" height="28" rx="5" fill="#fff" stroke="#c4b5fd" stroke-width="1"/>
+      <text x="310" y="224" text-anchor="middle" font-size="10" fill="#1e293b">Static Assets / Public/</text>
+
+      <!-- arrow server → external -->
+      <line x1="395" y1="150" x2="440" y2="150" stroke="#7c3aed" stroke-width="1.5" marker-end="url(#arr2)"/>
+      <text x="417" y="144" text-anchor="middle" font-size="9" fill="#6b7280">API call</text>
+
+      <!-- EXTERNAL SERVICES -->
+      <rect x="440" y="30" width="160" height="240" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+      <text x="520" y="52" text-anchor="middle" font-size="11" font-weight="700" fill="#d97706">EXTERNAL SERVICES</text>
+      <rect x="453" y="62" width="134" height="28" rx="5" fill="#fff" stroke="#fcd34d" stroke-width="1"/>
+      <text x="520" y="80" text-anchor="middle" font-size="10" fill="#1e293b">MongoDB Atlas (DB)</text>
+      <rect x="453" y="98" width="134" height="28" rx="5" fill="#fff" stroke="#fcd34d" stroke-width="1"/>
+      <text x="520" y="116" text-anchor="middle" font-size="10" fill="#1e293b">Google Gemini 1.5 Flash</text>
+      <rect x="453" y="134" width="134" height="28" rx="5" fill="#fff" stroke="#fcd34d" stroke-width="1"/>
+      <text x="520" y="152" text-anchor="middle" font-size="10" fill="#1e293b">Web Speech API (browser)</text>
+      <rect x="453" y="170" width="134" height="28" rx="5" fill="#fff" stroke="#fcd34d" stroke-width="1"/>
+      <text x="520" y="188" text-anchor="middle" font-size="10" fill="#1e293b">Unsplash CDN (images)</text>
+      <rect x="453" y="206" width="134" height="28" rx="5" fill="#fff" stroke="#fcd34d" stroke-width="1"/>
+      <text x="520" y="224" text-anchor="middle" font-size="10" fill="#1e293b">Google Fonts (Nunito)</text>
+
+      <defs>
+        <marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+          <path d="M0,0 L0,6 L8,3 z" fill="#4f46e5"/>
+        </marker>
+        <marker id="arr2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+          <path d="M0,0 L0,6 L8,3 z" fill="#7c3aed"/>
+        </marker>
+      </defs>
+    </svg>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════
+       2. USE-CASE DIAGRAM
+  ════════════════════════════════════════════════ -->
+  <h2>2. Use-Case Diagram</h2>
+  <div class="diagram-wrap">
+    <svg width="620" height="320" viewBox="0 0 620 320" xmlns="http://www.w3.org/2000/svg">
+      <rect width="620" height="320" rx="10" fill="#f8fafc"/>
+
+      <!-- System boundary -->
+      <rect x="120" y="20" width="380" height="280" rx="8" fill="none" stroke="#4f46e5" stroke-width="1.5" stroke-dasharray="6,3"/>
+      <text x="310" y="14" text-anchor="middle" font-size="11" font-weight="700" fill="#4f46e5">DigiSaathi System</text>
+
+      <!-- Use cases -->
+      <ellipse cx="310" cy="55"  rx="95" ry="18" fill="#e0e7ff" stroke="#4f46e5" stroke-width="1.2"/>
+      <text x="310" y="59" text-anchor="middle" font-size="10" fill="#1e293b">View Step-by-Step Guides</text>
+
+      <ellipse cx="310" cy="100" rx="95" ry="18" fill="#e0e7ff" stroke="#4f46e5" stroke-width="1.2"/>
+      <text x="310" y="104" text-anchor="middle" font-size="10" fill="#1e293b">Watch Tutorial Videos</text>
+
+      <ellipse cx="310" cy="145" rx="95" ry="18" fill="#e0e7ff" stroke="#4f46e5" stroke-width="1.2"/>
+      <text x="310" y="149" text-anchor="middle" font-size="10" fill="#1e293b">Learn Scam Awareness</text>
+
+      <ellipse cx="310" cy="190" rx="95" ry="18" fill="#e0e7ff" stroke="#4f46e5" stroke-width="1.2"/>
+      <text x="310" y="194" text-anchor="middle" font-size="10" fill="#1e293b">Chat with AI Assistant</text>
+
+      <ellipse cx="310" cy="235" rx="95" ry="18" fill="#e0e7ff" stroke="#4f46e5" stroke-width="1.2"/>
+      <text x="310" y="239" text-anchor="middle" font-size="10" fill="#1e293b">Use Voice Navigation</text>
+
+      <ellipse cx="310" cy="280" rx="95" ry="18" fill="#e0e7ff" stroke="#4f46e5" stroke-width="1.2"/>
+      <text x="310" y="284" text-anchor="middle" font-size="10" fill="#1e293b">Contact Family / Share Tips</text>
+
+      <!-- Senior actor -->
+      <circle cx="55" cy="155" r="14" fill="#c7d2fe" stroke="#4f46e5" stroke-width="1.5"/>
+      <line x1="55" y1="169" x2="55" y2="205" stroke="#4f46e5" stroke-width="1.5"/>
+      <line x1="35" y1="182" x2="75" y2="182" stroke="#4f46e5" stroke-width="1.5"/>
+      <line x1="55" y1="205" x2="38" y2="230" stroke="#4f46e5" stroke-width="1.5"/>
+      <line x1="55" y1="205" x2="72" y2="230" stroke="#4f46e5" stroke-width="1.5"/>
+      <text x="55" y="248" text-anchor="middle" font-size="10" font-weight="700" fill="#4f46e5">Senior</text>
+      <text x="55" y="260" text-anchor="middle" font-size="10" fill="#4f46e5">Citizen</text>
+
+      <!-- Lines from actor to use cases -->
+      <line x1="69" y1="148" x2="215" y2="70"  stroke="#94a3b8" stroke-width="1"/>
+      <line x1="69" y1="152" x2="215" y2="103" stroke="#94a3b8" stroke-width="1"/>
+      <line x1="69" y1="155" x2="215" y2="145" stroke="#94a3b8" stroke-width="1"/>
+      <line x1="69" y1="158" x2="215" y2="190" stroke="#94a3b8" stroke-width="1"/>
+      <line x1="69" y1="163" x2="215" y2="235" stroke="#94a3b8" stroke-width="1"/>
+      <line x1="69" y1="167" x2="215" y2="278" stroke="#94a3b8" stroke-width="1"/>
+
+      <!-- Gemini actor -->
+      <circle cx="565" cy="190" r="14" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+      <line x1="565" y1="204" x2="565" y2="240" stroke="#d97706" stroke-width="1.5"/>
+      <line x1="545" y1="217" x2="585" y2="217" stroke="#d97706" stroke-width="1.5"/>
+      <line x1="565" y1="240" x2="548" y2="265" stroke="#d97706" stroke-width="1.5"/>
+      <line x1="565" y1="240" x2="582" y2="265" stroke="#d97706" stroke-width="1.5"/>
+      <text x="565" y="280" text-anchor="middle" font-size="10" font-weight="700" fill="#d97706">Gemini</text>
+      <text x="565" y="292" text-anchor="middle" font-size="10" fill="#d97706">AI API</text>
+      <line x1="551" y1="190" x2="405" y2="190" stroke="#f59e0b" stroke-width="1" stroke-dasharray="4,2"/>
+    </svg>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════
+       3. ACTIVITY DIAGRAM – AI Chatbot Flow
+  ════════════════════════════════════════════════ -->
+  <h2>3. Activity Diagram – AI Chatbot Interaction</h2>
+  <div class="diagram-wrap">
+    <svg width="620" height="380" viewBox="0 0 620 380" xmlns="http://www.w3.org/2000/svg">
+      <rect width="620" height="380" rx="10" fill="#f8fafc"/>
+
+      <!-- swimlane headers -->
+      <rect x="20"  y="20" width="185" height="340" rx="6" fill="#e0e7ff" stroke="#a5b4fc" stroke-width="1"/>
+      <rect x="215" y="20" width="185" height="340" rx="6" fill="#fef3c7" stroke="#fcd34d" stroke-width="1"/>
+      <rect x="410" y="20" width="185" height="340" rx="6" fill="#dcfce7" stroke="#86efac" stroke-width="1"/>
+      <text x="112"  y="38" text-anchor="middle" font-size="11" font-weight="700" fill="#4f46e5">User (Browser)</text>
+      <text x="307"  y="38" text-anchor="middle" font-size="11" font-weight="700" fill="#d97706">Next.js Frontend</text>
+      <text x="502"  y="38" text-anchor="middle" font-size="11" font-weight="700" fill="#16a34a">Gemini API</text>
+
+      <!-- Start -->
+      <circle cx="112" cy="65" r="10" fill="#4f46e5"/>
+      <line x1="112" y1="75" x2="112" y2="100" stroke="#4f46e5" stroke-width="1.5" marker-end="url(#a1)"/>
+
+      <!-- Opens Chatbot -->
+      <rect x="50" y="100" width="124" height="28" rx="6" fill="#fff" stroke="#4f46e5" stroke-width="1.2"/>
+      <text x="112" y="118" text-anchor="middle" font-size="10" fill="#1e293b">Opens Chatbot Panel</text>
+      <line x1="112" y1="128" x2="112" y2="153" stroke="#4f46e5" stroke-width="1.5" marker-end="url(#a1)"/>
+
+      <!-- Types Message -->
+      <rect x="50" y="153" width="124" height="28" rx="6" fill="#fff" stroke="#4f46e5" stroke-width="1.2"/>
+      <text x="112" y="171" text-anchor="middle" font-size="10" fill="#1e293b">Types / Sends Message</text>
+      <line x1="174" y1="167" x2="215" y2="167" stroke="#4f46e5" stroke-width="1.5" marker-end="url(#a1)"/>
+
+      <!-- Validate Input -->
+      <rect x="230" y="153" width="155" height="28" rx="6" fill="#fff" stroke="#d97706" stroke-width="1.2"/>
+      <text x="307" y="171" text-anchor="middle" font-size="10" fill="#1e293b">Validate &amp; Build Prompt</text>
+      <line x1="307" y1="181" x2="307" y2="206" stroke="#d97706" stroke-width="1.5" marker-end="url(#a2)"/>
+
+      <!-- Decision -->
+      <polygon points="307,206 352,228 307,250 262,228" fill="#fff3cd" stroke="#d97706" stroke-width="1.2"/>
+      <text x="307" y="232" text-anchor="middle" font-size="9" fill="#92400e">API Key OK?</text>
+      <!-- Yes -->
+      <line x1="352" y1="228" x2="410" y2="228" stroke="#d97706" stroke-width="1.5" marker-end="url(#a3)"/>
+      <text x="385" y="222" text-anchor="middle" font-size="9" fill="#16a34a">Yes</text>
+      <!-- No -->
+      <line x1="307" y1="250" x2="307" y2="278" stroke="#d97706" stroke-width="1.5" marker-end="url(#a2)"/>
+      <text x="316" y="268" font-size="9" fill="#dc2626">No</text>
+
+      <!-- Error fallback -->
+      <rect x="230" y="278" width="155" height="28" rx="6" fill="#fee2e2" stroke="#f87171" stroke-width="1.2"/>
+      <text x="307" y="296" text-anchor="middle" font-size="10" fill="#991b1b">Show Error Message</text>
+      <line x1="230" y1="292" x2="174" y2="292" stroke="#f87171" stroke-width="1.5" marker-end="url(#a1)"/>
+
+      <!-- Call Gemini -->
+      <rect x="420" y="213" width="165" height="28" rx="6" fill="#fff" stroke="#16a34a" stroke-width="1.2"/>
+      <text x="502" y="231" text-anchor="middle" font-size="10" fill="#1e293b">startChat + sendMessage</text>
+      <line x1="502" y1="241" x2="502" y2="266" stroke="#16a34a" stroke-width="1.5" marker-end="url(#a3)"/>
+
+      <!-- Response -->
+      <rect x="420" y="266" width="165" height="28" rx="6" fill="#fff" stroke="#16a34a" stroke-width="1.2"/>
+      <text x="502" y="284" text-anchor="middle" font-size="10" fill="#1e293b">Returns AI Response Text</text>
+      <line x1="420" y1="280" x2="400" y2="280" stroke="#16a34a" stroke-width="1"/>
+      <line x1="400" y1="280" x2="400" y2="305" stroke="#16a34a" stroke-width="1"/>
+      <line x1="400" y1="305" x2="215" y2="305" stroke="#16a34a" stroke-width="1.5" marker-end="url(#a2)"/>
+
+      <!-- Render Response -->
+      <rect x="230" y="316" width="155" height="28" rx="6" fill="#fff" stroke="#d97706" stroke-width="1.2"/>
+      <text x="307" y="334" text-anchor="middle" font-size="10" fill="#1e293b">Render in Chat Window</text>
+      <line x1="215" y1="330" x2="174" y2="330" stroke="#d97706" stroke-width="1.5" marker-end="url(#a1)"/>
+
+      <!-- Display to user -->
+      <rect x="50" y="316" width="124" height="28" rx="6" fill="#fff" stroke="#4f46e5" stroke-width="1.2"/>
+      <text x="112" y="334" text-anchor="middle" font-size="10" fill="#1e293b">Reads AI Answer</text>
+
+      <!-- End -->
+      <circle cx="112" cy="358" r="8" fill="none" stroke="#4f46e5" stroke-width="2"/>
+      <circle cx="112" cy="358" r="5" fill="#4f46e5"/>
+      <line x1="112" y1="344" x2="112" y2="350" stroke="#4f46e5" stroke-width="1.5"/>
+
+      <defs>
+        <marker id="a1" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#4f46e5"/></marker>
+        <marker id="a2" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#d97706"/></marker>
+        <marker id="a3" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#16a34a"/></marker>
+      </defs>
+    </svg>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════
+       4. SOLUTION DIAGRAM
+  ════════════════════════════════════════════════ -->
+  <h2>4. Solution Diagram</h2>
+  <div class="diagram-wrap">
+    <svg width="620" height="310" viewBox="0 0 620 310" xmlns="http://www.w3.org/2000/svg">
+      <rect width="620" height="310" rx="10" fill="#f8fafc"/>
+
+      <!-- Row 1: User -->
+      <rect x="240" y="15" width="140" height="38" rx="8" fill="#4f46e5" stroke="none"/>
+      <text x="310" y="38" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">Senior Citizen User</text>
+      <line x1="310" y1="53" x2="310" y2="75" stroke="#6366f1" stroke-width="1.5" marker-end="url(#sa)"/>
+
+      <!-- Row 2: Frontend layer -->
+      <rect x="15" y="75" width="590" height="60" rx="8" fill="#e0e7ff" stroke="#a5b4fc" stroke-width="1.2"/>
+      <text x="310" y="93" text-anchor="middle" font-size="10" font-weight="700" fill="#4f46e5">Frontend Layer  —  Next.js 14 App Router + Tailwind CSS + ShadCN/UI</text>
+      <rect x="30"  y="100" width="100" height="24" rx="5" fill="#fff" stroke="#a5b4fc"/>
+      <text x="80"  y="115" text-anchor="middle" font-size="9" fill="#1e293b">Hero / Guides</text>
+      <rect x="140" y="100" width="100" height="24" rx="5" fill="#fff" stroke="#a5b4fc"/>
+      <text x="190" y="115" text-anchor="middle" font-size="9" fill="#1e293b">Videos / Scam</text>
+      <rect x="250" y="100" width="100" height="24" rx="5" fill="#fff" stroke="#a5b4fc"/>
+      <text x="300" y="115" text-anchor="middle" font-size="9" fill="#1e293b">WhatsApp Basics</text>
+      <rect x="360" y="100" width="100" height="24" rx="5" fill="#fff" stroke="#a5b4fc"/>
+      <text x="410" y="115" text-anchor="middle" font-size="9" fill="#1e293b">Chatbot UI</text>
+      <rect x="470" y="100" width="120" height="24" rx="5" fill="#fff" stroke="#a5b4fc"/>
+      <text x="530" y="115" text-anchor="middle" font-size="9" fill="#1e293b">Voice Assistant</text>
+
+      <!-- arrow down -->
+      <line x1="310" y1="135" x2="310" y2="158" stroke="#6366f1" stroke-width="1.5" marker-end="url(#sa)"/>
+
+      <!-- Row 3: API layer -->
+      <rect x="15" y="158" width="590" height="50" rx="8" fill="#ede9fe" stroke="#c4b5fd" stroke-width="1.2"/>
+      <text x="310" y="175" text-anchor="middle" font-size="10" font-weight="700" fill="#7c3aed">Server / API Layer  —  Next.js API Routes on Vercel Edge</text>
+      <rect x="120" y="183" width="150" height="20" rx="5" fill="#fff" stroke="#c4b5fd"/>
+      <text x="195" y="197" text-anchor="middle" font-size="9" fill="#1e293b">GET /api/health (DB probe)</text>
+      <rect x="350" y="183" width="150" height="20" rx="5" fill="#fff" stroke="#c4b5fd"/>
+      <text x="425" y="197" text-anchor="middle" font-size="9" fill="#1e293b">Gemini SDK proxy (client)</text>
+
+      <!-- arrow down left (DB) -->
+      <line x1="195" y1="208" x2="140" y2="238" stroke="#7c3aed" stroke-width="1.5" marker-end="url(#sb)"/>
+      <!-- arrow down right (AI) -->
+      <line x1="425" y1="208" x2="480" y2="238" stroke="#7c3aed" stroke-width="1.5" marker-end="url(#sb)"/>
+
+      <!-- Row 4: External services -->
+      <rect x="30"  y="238" width="200" height="50" rx="8" fill="#fef3c7" stroke="#fcd34d" stroke-width="1.2"/>
+      <text x="130" y="255" text-anchor="middle" font-size="10" font-weight="700" fill="#d97706">MongoDB Atlas</text>
+      <text x="130" y="271" text-anchor="middle" font-size="9" fill="#78350f">Connection state / health</text>
+      <text x="130" y="283" text-anchor="middle" font-size="9" fill="#78350f">Mongoose ODM</text>
+
+      <rect x="390" y="238" width="200" height="50" rx="8" fill="#dcfce7" stroke="#86efac" stroke-width="1.2"/>
+      <text x="490" y="255" text-anchor="middle" font-size="10" font-weight="700" fill="#16a34a">Google Gemini 1.5 Flash</text>
+      <text x="490" y="271" text-anchor="middle" font-size="9" fill="#14532d">Multi-turn chat context</text>
+      <text x="490" y="283" text-anchor="middle" font-size="9" fill="#14532d">Plain-language responses</text>
+
+      <defs>
+        <marker id="sa" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#6366f1"/></marker>
+        <marker id="sb" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#7c3aed"/></marker>
+      </defs>
+    </svg>
+  </div>
+
+  <div class="footer">DigiSaathi &nbsp;|&nbsp; Design Document &nbsp;|&nbsp; Prepared: March 2026 &nbsp;|&nbsp; Print this page to PDF (Ctrl+P → Save as PDF)</div>
+</div>
+</body>
+</html>

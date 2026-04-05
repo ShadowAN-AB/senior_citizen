@@ -4,6 +4,7 @@ import { Nunito } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import { ThemeProvider } from "@/components/theme-provider"
 import { VoiceAssistant } from "@/components/voice-assistant"
+import { GeminiChatbot } from "@/components/gemini-chatbot"
 import './globals.css'
 
 const nunito = Nunito({ 
@@ -51,6 +52,7 @@ export default function RootLayout({
         >
           {children}
           <VoiceAssistant />
+          <GeminiChatbot />
           <Analytics />
         </ThemeProvider>
       </body>

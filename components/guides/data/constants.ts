@@ -1,0 +1,53 @@
+import type { LearningGuide } from "@/components/guides/types"
+import { CreditCard, FileText, MessageCircle, Video } from "lucide-react"
+
+export const LEARNING_GUIDES: LearningGuide[] = [
+  {
+    id: 1,
+    title: "UPI Payments",
+    description: "Send money to anyone using your phone. Pay bills, shop online, and transfer money safely.",
+    icon: CreditCard,
+    steps: 8,
+    difficulty: "Beginner",
+    duration: "15 min",
+    color: "bg-primary",
+    topics: ["Google Pay", "PhonePe", "Paytm", "Bank UPI"],
+    href: "/upi-payments",
+  },
+  {
+    id: 2,
+    title: "WhatsApp Basics",
+    description: "Chat with family, share photos, make video calls, and stay connected with loved ones.",
+    icon: MessageCircle,
+    steps: 10,
+    difficulty: "Beginner",
+    duration: "20 min",
+    color: "bg-success",
+    topics: ["Messages", "Photos", "Video Calls", "Groups"],
+    href: "/whatsapp-basics",
+  },
+  {
+    id: 3,
+    title: "Online Forms",
+    description: "Fill government forms, book appointments, and apply for services from home.",
+    icon: FileText,
+    steps: 6,
+    difficulty: "Beginner",
+    duration: "12 min",
+    color: "bg-accent",
+    topics: ["Aadhaar", "PAN Card", "Passport", "Railway"],
+    href: "/online-forms",
+  },
+  {
+    id: 4,
+    title: "Video Calling",
+    description: "See and talk to your family face-to-face, no matter how far away they are.",
+    icon: Video,
+    steps: 5,
+    difficulty: "Beginner",
+    duration: "10 min",
+    color: "bg-chart-3",
+    topics: ["WhatsApp Video", "Google Meet", "Zoom"],
+    href: "/video-calling",
+  },
+]

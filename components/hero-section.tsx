@@ -1,5 +1,6 @@
 "use client"
 
+import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { BookOpen, Play, Shield } from "lucide-react"
 
@@ -38,21 +39,25 @@ export function HeroSection() {
 
           {/* CTA Buttons */}
           <div className="flex flex-col animate-in fade-in slide-in-from-bottom-4 duration-1000 delay-600 items-center justify-center gap-4 sm:flex-row sm:gap-6">
-            <Button
-              size="lg"
-              className="h-16 w-full gap-3 bg-primary text-xl font-bold text-primary-foreground shadow-lg hover:bg-primary/90 sm:w-auto sm:px-10"
-            >
-              <BookOpen className="h-6 w-6" />
-              Start Learning
-            </Button>
-            <Button
-              size="lg"
-              variant="outline"
-              className="h-16 w-full gap-3 border-2 border-primary bg-transparent text-xl font-bold text-primary hover:bg-primary hover:text-primary-foreground sm:w-auto sm:px-10"
-            >
-              <Play className="h-6 w-6" />
-              Watch Videos
-            </Button>
+            <Link href="/learn">
+              <Button
+                size="lg"
+                className="h-16 w-full gap-3 bg-primary text-xl font-bold text-primary-foreground shadow-lg hover:bg-primary/90 sm:w-auto sm:px-10"
+              >
+                <BookOpen className="h-6 w-6" />
+                Start Learning
+              </Button>
+            </Link>
+            <Link href="/videos">
+              <Button
+                size="lg"
+                variant="outline"
+                className="h-16 w-full gap-3 border-2 border-primary bg-transparent text-xl font-bold text-primary hover:bg-primary hover:text-primary-foreground sm:w-auto sm:px-10"
+              >
+                <Play className="h-6 w-6" />
+                Watch Videos
+              </Button>
+            </Link>
           </div>
 
           {/* Trust Indicators */}

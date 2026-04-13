@@ -5,6 +5,9 @@ const quickLinks = [
   { name: "Home", href: "/" },
   { name: "Learn Guides", href: "/learn" },
   { name: "Video Tutorials", href: "/videos" },
+  { name: "Wellness Plan", href: "/wellness-plan" },
+  { name: "Grievance", href: "/grievance" },
+  { name: "Community Chat", href: "/community-chat" },
   { name: "Stay Safe", href: "/stay-safe" },
   { name: "Family Help", href: "/get-help" },
 ]

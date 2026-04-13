@@ -1,10 +1,8 @@
-import React from "react"
 import type { Metadata, Viewport } from 'next'
+import dynamic from 'next/dynamic'
 import { Nunito } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import { ThemeProvider } from "@/components/theme-provider"
-import { VoiceAssistant } from "@/components/voice-assistant"
-import { GeminiChatbot } from "@/components/gemini-chatbot"
 import './globals.css'
 
 const nunito = Nunito({ 
@@ -13,10 +11,36 @@ const nunito = Nunito({
   variable: '--font-nunito'
 });
 
+// Lazy-load interactive components to reduce initial hydration
+const VoiceAssistant = dynamic(
+  () => import('@/components/voice-assistant').then((mod) => mod.VoiceAssistant),
+  { loading: () => null }
+)
+
+const GeminiChatbot = dynamic(
+  () => import('@/components/gemini-chatbot').then((mod) => mod.GeminiChatbot),
+  { loading: () => null }
+)
+
 export const metadata: Metadata = {
   title: 'DigiSaathi - Digital Literacy for Seniors',
   description: 'Learn digital skills with easy step-by-step guides. UPI payments, WhatsApp, online forms, and scam protection made simple for senior citizens.',
-  generator: 'v0.app',
+  applicationName: 'DigiSaathi',
+  robots: {
+    index: true,
+    follow: true,
+  },
+  openGraph: {
+    type: 'website',
+    title: 'DigiSaathi - Digital Literacy for Seniors',
+    description: 'Learn digital skills with easy step-by-step guides. UPI payments, WhatsApp, online forms, and scam protection made simple for senior citizens.',
+    siteName: 'DigiSaathi',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'DigiSaathi - Digital Literacy for Seniors',
+    description: 'Learn digital skills with easy step-by-step guides for online safety and confidence.',
+  },
   icons: {
     icon: [
       {
@@ -34,6 +58,18 @@ export const metadata: Metadata = {
     ],
     apple: '/apple-icon.png',
   },
+}
+
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  maximumScale: 5,
+  userScalable: true,
+  viewportFit: 'cover',
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#f9f7f2' },
+    { media: '(prefers-color-scheme: dark)', color: '#2d2926' },
+  ],
 }
 
 export default function RootLayout({

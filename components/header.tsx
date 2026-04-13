@@ -1,23 +1,81 @@
 "use client"
 
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import Link from "next/link"
+import { useRouter } from "next/navigation"
 import { Button } from "@/components/ui/button"
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu"
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet"
-import { Menu, Phone, Heart, X, Moon, Sun } from "lucide-react"
+import { Menu, Phone, Heart, X, Moon, Sun, LogOut, UserRound, LogIn } from "lucide-react"
 import { useTheme } from "next-themes"
 
 const navItems = [
   { name: "Home", href: "/" },
   { name: "Learn", href: "/learn" },
   { name: "Videos", href: "/videos" },
+  { name: "Wellness Plan", href: "/wellness-plan" },
+  { name: "Grievance", href: "/grievance" },
+  { name: "Community Chat", href: "/community-chat" },
   { name: "Stay Safe", href: "/stay-safe" },
   { name: "Get Help", href: "/get-help" },
 ]
 
 export function Header() {
+  const router = useRouter()
   const [isOpen, setIsOpen] = useState(false)
+  const [isLoggingOut, setIsLoggingOut] = useState(false)
+  const [session, setSession] = useState<{ authenticated: boolean; username?: string }>({ authenticated: false })
   const { theme, setTheme } = useTheme()
+
+  useEffect(() => {
+    const loadSession = async () => {
+      try {
+        const response = await fetch("/api/auth/session", { credentials: "include" })
+        const payload = (await response.json()) as { authenticated: boolean; username?: string }
+        setSession(payload)
+      } catch (error) {
+        console.error("Failed to load session", error)
+        setSession({ authenticated: false })
+      }
+    }
+
+    void loadSession()
+  }, [])
+
+  const handleLogout = async () => {
+    if (isLoggingOut) {
+      return
+    }
+
+    setIsLoggingOut(true)
+    try {
+      await fetch("/api/auth/logout", {
+        method: "POST",
+        credentials: "include",
+      })
+      setSession({ authenticated: false })
+      setIsOpen(false)
+      router.push("/")
+      router.refresh()
+    } catch (error) {
+      console.error("Logout failed", error)
+    } finally {
+      setIsLoggingOut(false)
+    }
+  }
+
+  const handleLogin = () => {
+    const returnTo = typeof window === "undefined" ? "/" : `${window.location.pathname}${window.location.search}`
+    setIsOpen(false)
+    router.push(`/auth/login?returnTo=${encodeURIComponent(returnTo)}`)
+  }
 
   return (
     <header className="sticky top-0 z-50 w-full border-b-2 border-border bg-card shadow-sm">
@@ -53,6 +111,32 @@ export function Header() {
             <Moon className="absolute h-6 w-6 rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
             <span className="sr-only">Toggle theme</span>
           </Button>
+          {session.authenticated ? (
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button variant="ghost" className="ml-1 h-12 gap-2 px-3">
+                  <UserRound className="h-5 w-5" />
+                  <span className="max-w-28 truncate text-sm font-semibold">{session.username}</span>
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="w-56">
+                <DropdownMenuLabel className="text-xs uppercase tracking-wide text-muted-foreground">Signed in as</DropdownMenuLabel>
+                <DropdownMenuItem disabled className="font-semibold text-foreground">
+                  {session.username}
+                </DropdownMenuItem>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem variant="destructive" onClick={() => void handleLogout()} disabled={isLoggingOut}>
+                  <LogOut className="h-4 w-4" />
+                  {isLoggingOut ? "Logging out..." : "Logout"}
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          ) : (
+            <Button size="lg" className="ml-2 h-12 gap-2 px-5 text-base font-bold" onClick={handleLogin}>
+              <LogIn className="h-5 w-5" />
+              Login
+            </Button>
+          )}
         </nav>
 
         {/* Emergency Help Button - Desktop */}
@@ -109,6 +193,32 @@ export function Header() {
                     </>
                   )}
                 </Button>
+              </div>
+              <div className="border-b-2 border-border p-4">
+                {session.authenticated ? (
+                  <>
+                    <p className="mb-2 text-sm font-semibold uppercase tracking-wide text-muted-foreground">Signed in as</p>
+                    <p className="mb-3 truncate text-lg font-bold text-foreground">{session.username}</p>
+                    <Button
+                      variant="outline"
+                      size="lg"
+                      onClick={() => void handleLogout()}
+                      disabled={isLoggingOut}
+                      className="h-12 w-full gap-2"
+                    >
+                      <LogOut className="h-5 w-5" />
+                      {isLoggingOut ? "Logging out..." : "Logout"}
+                    </Button>
+                  </>
+                ) : (
+                  <>
+                    <p className="mb-3 text-sm font-semibold uppercase tracking-wide text-muted-foreground">Account</p>
+                    <Button size="lg" className="h-12 w-full gap-2" onClick={handleLogin}>
+                      <LogIn className="h-5 w-5" />
+                      Login
+                    </Button>
+                  </>
+                )}
               </div>
               <nav className="flex flex-col gap-2 p-4">
                 {navItems.map((item) => (

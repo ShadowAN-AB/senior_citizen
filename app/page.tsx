@@ -4,7 +4,7 @@ import { Footer } from "@/components/footer"
 import Link from "next/link"
 import { Card, CardContent, CardDescription, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
-import { BookOpen, Play, Shield, Users } from "lucide-react"
+import { BookOpen, Dumbbell, MessagesSquare, Play, Shield, ShieldAlert, Users } from "lucide-react"
 
 const quickSections = [
   {
@@ -22,6 +22,13 @@ const quickSections = [
     cta: "Open Videos",
   },
   {
+    title: "Wellness Plan",
+    description: "Follow a gentle 7-day exercise rotation.",
+    href: "/wellness-plan",
+    icon: Dumbbell,
+    cta: "Open Wellness Plan",
+  },
+  {
     title: "Stay Safe",
     description: "Understand scams and stay protected online.",
     href: "/stay-safe",
@@ -29,11 +36,25 @@ const quickSections = [
     cta: "Open Stay Safe",
   },
   {
+    title: "Grievance",
+    description: "Share service feedback and rate your experience.",
+    href: "/grievance",
+    icon: ShieldAlert,
+    cta: "Open Grievance",
+  },
+  {
     title: "Get Help",
     description: "Connect with family members for support.",
     href: "/get-help",
     icon: Users,
     cta: "Open Get Help",
+  },
+  {
+    title: "Community Chat",
+    description: "Talk with other logged-in members in one shared group.",
+    href: "/community-chat",
+    icon: MessagesSquare,
+    cta: "Open Community Chat",
   },
 ]
 

@@ -29,10 +29,9 @@ export function getSessionCookieOptions(expires: Date) {
   }
 }
 
-export async function getAuthenticatedUserIdFromRequest(request: NextRequest) {
+export async function getAuthenticatedUserIdFromSessionToken(token?: string | null) {
   await connectToDatabase()
 
-  const token = request.cookies.get(SESSION_COOKIE_NAME)?.value
   if (!token) {
     return null
   }
@@ -50,6 +49,11 @@ export async function getAuthenticatedUserIdFromRequest(request: NextRequest) {
   }
 
   return session.userId.toString()
+}
+
+export async function getAuthenticatedUserIdFromRequest(request: NextRequest) {
+  const token = request.cookies.get(SESSION_COOKIE_NAME)?.value
+  return getAuthenticatedUserIdFromSessionToken(token)
 }
 
 export async function clearSessionByToken(token?: string | null) {

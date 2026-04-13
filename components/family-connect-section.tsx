@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react"
 import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
 import { Heart } from "lucide-react"
 import { FAMILY_CONNECT_FEATURES, QUICK_HELP_ACTIONS } from "@/components/family-connect/data/constants"
 import { FeatureCard } from "@/components/family-connect/components/feature-card"
@@ -62,16 +61,6 @@ export function FamilyConnectSection() {
     void loadHelpers()
   }, [session.authenticated])
 
-  const handleLogout = async () => {
-    try {
-      await fetch("/api/auth/logout", { method: "POST" })
-      setSession({ authenticated: false })
-      setHelpers([])
-    } catch (error) {
-      console.error("Logout failed", error)
-    }
-  }
-
   const handleHelperSaved = (helper: SavedFamilyHelper) => {
     setHelpers((prev) => [helper, ...prev])
   }
@@ -95,14 +84,7 @@ export function FamilyConnectSection() {
 
           <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
             {session.authenticated ? (
-              <>
-                <Badge className="bg-success px-3 py-1 text-sm text-success-foreground">
-                  Logged in as {session.username}
-                </Badge>
-                <Button variant="outline" onClick={handleLogout}>
-                  Logout
-                </Button>
-              </>
+              <Badge className="bg-success px-3 py-1 text-sm text-success-foreground">Logged in as {session.username}</Badge>
             ) : (
               <LoginCta onClick={() => router.push("/auth/login?returnTo=/get-help")} />
             )}

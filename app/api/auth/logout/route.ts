@@ -1,14 +1,10 @@
 import { NextResponse } from "next/server"
+import type { NextRequest } from "next/server"
 import { clearSessionByToken, SESSION_COOKIE_NAME, clearSessionCookie } from "@/lib/auth/session"
 
-export async function POST(request: Request) {
+export async function POST(request: NextRequest) {
   try {
-    const cookieHeader = request.headers.get("cookie")
-    const token = cookieHeader
-      ?.split(";")
-      .map((part) => part.trim())
-      .find((part) => part.startsWith(`${SESSION_COOKIE_NAME}=`))
-      ?.split("=")[1]
+    const token = request.cookies.get(SESSION_COOKIE_NAME)?.value
 
     await clearSessionByToken(token)
     await clearSessionCookie()
